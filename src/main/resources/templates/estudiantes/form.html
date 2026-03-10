@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${estudiante.id == null} ? 'Nuevo Estudiante' : 'Editar Estudiante'">Formulario Estudiante</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0" th:text="${estudiante.id == null} ? 'Agregar Estudiante' : 'Modificar Estudiante'">Formulario</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form th:action="@{/estudiantes/guardar}" th:object="${estudiante}" method="post">
+                        
+                        <input type="hidden" th:if="${estudiante.id != null}" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label fw-bold">Nombre Completo</label>
+                            <input type="text" id="nombre" class="form-control" th:field="*{nombre}" 
+                                   placeholder="Ej. Juan Pérez" required>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="matricula" class="form-label fw-bold">Matrícula</label>
+                            <input type="text" id="matricula" class="form-control" th:field="*{matricula}" 
+                                   placeholder="Ej. 2023-0001" required>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('matricula')}" th:errors="*{matricula}">Error</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="carrera" class="form-label fw-bold">Carrera</label>
+                            <select id="carrera" class="form-select" th:field="*{carrera}" required>
+                                <option value="" selected disabled>Seleccione una carrera...</option>
+                                <option value="Ingeniería de Software">Ingeniería de Software</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Psicología">Psicología</option>
+                                <option value="Derecho">Derecho</option>
+                            </select>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/estudiantes}" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-4">Guardar Estudiante</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

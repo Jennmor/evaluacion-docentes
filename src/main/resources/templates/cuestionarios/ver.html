@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Evaluación</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5 mb-5">
+        
+        <a th:href="@{/cuestionarios}" class="btn btn-outline-secondary mb-4 shadow-sm">
+            <i class="bi bi-arrow-left"></i> Volver al listado
+        </a>
+
+        <div class="card shadow border-0">
+            <div class="card-header bg-success text-white text-center py-4">
+                <h3 class="mb-0">
+                    <i class="bi bi-clipboard-data"></i> Reporte de Evaluación Docente
+                </h3>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                
+                <div class="text-center mb-5">
+                    <span class="badge bg-light text-muted border px-3 py-2 mb-2 text-uppercase fw-bold">Docente Evaluado</span>
+                    <h1 class="text-primary fw-bold" th:text="${cuestionario.docenteNombre}">Nombre del Docente</h1>
+                </div>
+
+                <hr class="my-5">
+
+                <h5 class="mb-4 text-secondary"><i class="bi bi-list-stars"></i> Desglose de Calificaciones</h5>
+                
+                <ul class="list-group list-group-flush mb-5">
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-transparent"
+                        th:each="r, iter : ${cuestionario.respuestas}">
+                        
+                        <span class="fs-5">
+                            <strong th:text="${iter.count} + '.'">1.</strong> Puntaje de la Pregunta
+                        </span>
+
+                        <div class="fs-4">
+                            <span th:if="${r > 0}" th:each="i : ${#numbers.sequence(1, r)}">
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </span>
+                            <span th:if="${r < 5}" th:each="i : ${#numbers.sequence(r + 1, 5)}">
+                                <i class="bi bi-star text-warning"></i>
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+
+                <hr class="my-5">
+
+                <div class="bg-light rounded p-4 text-center border shadow-sm">
+                    <h4 class="text-muted text-uppercase small fw-bold mb-3">Promedio Final Obtenido</h4>
+                    
+                    <div class="display-3 fw-bold text-success mb-2">
+                        <span th:text="${#numbers.formatDecimal(cuestionario.promedio, 1, 1)}">0.0</span>
+                    </div>
+
+                    <div class="fs-2 mb-3">
+                        <span th:if="${cuestionario.promedio > 0}" 
+                              th:each="i : ${#numbers.sequence(1, T(java.lang.Math).round(cuestionario.promedio))}">
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <div class="mb-5">
+                    <h5 class="text-secondary mb-3"><i class="bi bi-chat-left-quote"></i> Comentarios y Observaciones</h5>
+                    <div class="p-4 bg-white border rounded fst-italic shadow-sm">
+                        <p class="mb-0 text-dark" 
+                           th:text="${cuestionario.comentarios != null && !cuestionario.comentarios.isEmpty() ? cuestionario.comentarios : 'El evaluador no ha registrado comentarios adicionales.'}">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-end d-print-none mt-5">
+                    <button class="btn btn-dark btn-lg shadow" onclick="window.print()">
+                        <i class="bi bi-printer"></i> Imprimir Reporte Oficial
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="card-footer text-center text-muted py-3 bg-white border-top-0">
+                Sistema de Evaluación Académica &bull; <span th:text="${#calendars.format(#calendars.createNow(), 'yyyy')}">2026</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

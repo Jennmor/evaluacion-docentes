@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Docentes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="text-primary">
+                    <i class="bi bi-person-workspace"></i> Panel de Docentes
+                </h2>
+                <p class="text-muted">Administración de personal académico</p>
+            </div>
+
+            <div>
+                <a th:href="@{/}" class="btn btn-outline-secondary me-2">
+                    <i class="bi bi-house"></i> Inicio
+                </a>
+                <a th:href="@{/docentes/nuevo}" class="btn btn-success shadow-sm">
+                    <i class="bi bi-plus-circle"></i> Agregar Docente
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th class="ps-4">Nombre</th>
+                            <th>Materia</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="d : ${lista}">
+                            <td class="ps-4 fw-bold" th:text="${d.nombre}">Nombre</td>
+                            <td>
+                                <span class="badge bg-info text-dark" th:text="${d.materia}">
+                                    Materia
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a th:href="@{/docentes/ver/{id}(id=${d.id})}" 
+                                       class="btn btn-info btn-sm text-white" title="Ver Detalle">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a th:href="@{/docentes/editar/{id}(id=${d.id})}" 
+                                       class="btn btn-warning btn-sm" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button class="btn btn-danger btn-sm" 
+                                            th:attr="data-id=${d.id}" 
+                                            onclick="eliminarDocente(this)" 
+                                            title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(lista)}">
+                            <td colspan="3" class="text-center py-4 text-muted">
+                                <i class="bi bi-info-circle"></i> No hay docentes registrados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        /**
+         * Función para confirmar eliminación con SweetAlert2
+         */
+        function eliminarDocente(btn) {
+            const id = btn.getAttribute("data-id");
+
+            Swal.fire({
+                title: '¿Eliminar docente?',
+                text: "Esta acción no se puede deshacer",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/docentes/eliminar/" + id;
+                }
+            });
+        }
+
+        /**
+         * Verificación de mensajes de éxito tras redirección (opcional)
+         */
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('eliminado')) {
+                Swal.fire({
+                    title: '¡Eliminado!',
+                    text: 'El docente fue retirado correctamente.',
+                    icon: 'success',
+                    timer: 2500,
+                    showConfirmButton: false
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

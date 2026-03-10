@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de Docentes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5 pb-5">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="text-dark mb-0">
+                    <i class="bi bi-trophy text-warning"></i> Clasificación de Docentes
+                </h2>
+                <p class="text-muted mb-0">Ranking basado en el promedio de evaluaciones recibidas</p>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <a th:href="@{/}" class="btn btn-outline-secondary shadow-sm">
+                    <i class="bi bi-house"></i> Inicio
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4" style="width: 45%;">Nombre del Docente</th>
+                            <th class="text-center" style="width: 25%;">Promedio General</th>
+                            <th class="text-center" style="width: 30%;">Estatus de Desempeño</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="d : ${promedios}">
+                            <td class="ps-4 fw-bold text-secondary">
+                                <i class="bi bi-person-check me-2 text-primary"></i>
+                                <span th:text="${d.key}">Nombre del Docente</span>
+                            </td>
+                            
+                            <td class="text-center">
+                                <div class="fs-4 fw-bold text-dark" 
+                                     th:text="${#numbers.formatDecimal(d.value, 1, 1)}">0.0</div>
+                                <div class="progress mt-1 mx-auto" style="height: 5px; width: 50%;">
+                                    <div class="progress-bar" 
+                                         th:classappend="${d.value >= 4} ? 'bg-success' : (${d.value >= 2.5} ? 'bg-warning' : 'bg-danger')"
+                                         role="progressbar" 
+                                         th:style="'width: ' + (${d.value} * 20) + '%'"></div>
+                                </div>
+                            </td>
+
+                            <td class="text-center">
+                                <span class="badge rounded-pill fs-6 px-3 py-2"
+                                      th:if="${d.value >= 4}" th:classappend="'bg-success'">
+                                    <i class="bi bi-star-fill me-1"></i> Desempeño Destacado
+                                </span>
+
+                                <span class="badge rounded-pill fs-6 px-3 py-2 text-dark"
+                                      th:if="${d.value >= 2.5 && d.value < 4}" th:classappend="'bg-warning'">
+                                    <i class="bi bi-hand-thumbs-up me-1"></i> Desempeño Satisfactorio
+                                </span>
+
+                                <span class="badge rounded-pill fs-6 px-3 py-2"
+                                      th:if="${d.value < 2.5}" th:classappend="'bg-danger'">
+                                    <i class="bi bi-exclamation-triangle me-1"></i> Área de Mejora
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#maps.isEmpty(promedios)}">
+                            <td colspan="3" class="text-center py-5 text-muted">
+                                <i class="bi bi-clipboard-x fs-1 d-block mb-2 opacity-50"></i>
+                                <p class="mb-0">No hay datos suficientes para generar la clasificación actual.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="text-center text-muted mt-5 small">
+            Sistema de Monitoreo de Calidad Académica &bull; 2026
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
